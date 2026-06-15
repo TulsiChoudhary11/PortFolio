@@ -41,9 +41,12 @@ const Courses = () => {
           <h2 className="text-4xl font-bold text-white mb-4">
             Courses & Certifications
           </h2>
-          <p className="text-gray-400 text-lg max-w-3xl mx-auto">
-            Continuous learning through structured courses and hands-on practice to stay updated with the latest technologies.
-          </p>
+          <div className="w-24 h-1 bg-accent mx-auto mb-6"></div>
+          <div className="max-w-2xl mx-auto border border-gray-700/50  p-6 rounded-lg">
+            <p className="text-gray-400 text-lg max-w-3xl mx-auto">
+              Continuous learning through structured courses and hands-on practice to stay updated with the latest technologies.
+            </p>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -9,7 +9,7 @@ import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeli
 import 'react-vertical-timeline-component/style.min.css';
 
 const timelineElements = [
-    {
+  {
     title: "Bachelor Of Technology in Computer Science",
     location: "Bhopal, Madhya Pradesh",
     description: "Successfully completed engineering degree with a strong foundation in Computer Science fundamentals, Software Development Life Cycle (SDLC), and Database Management.",
@@ -20,14 +20,14 @@ const timelineElements = [
     title: "12th, 10th, Education",
     location: "Madhya Pradesh State Board",
     description: "Completed higher Secondary education with focus on science and mathematics",
-    date: "2021",
+    date: "Completed 2021, 2019",
     icon: <FaGraduationCap />,
   },
   {
     title: "Java & SpringBoot Development Journey",
     location: "Udemy & Self-Learning",
     description: "Started learning Java and building projects. Developed strong foundation in programming concepts, DSA and problem-solving.",
-    date: "2023",
+    date: "Completed 2023",
     icon: <FaLaptopCode />,
   },
   {
@@ -41,7 +41,7 @@ const timelineElements = [
     title: "Java Full Stack Intern",
     location: "Punganur",
     description: "Connected with ISAR IT PVT LTD",
-    date: "May 2026 to  present",
+    date: "April 2026 to  present",
     icon: <FaLaptopCode />,
   },
 ];
@@ -59,10 +59,14 @@ const Timeline = () => {
           <h2 className="text-4xl font-bold text-white mb-4">
             My Journey
           </h2>
-          <p className="text-gray-400 text-lg max-w-3xl mx-auto">
-            From learning the basics of programming to developing full-stack applications
-            and exploring emerging technologies in AI and IoT.
-          </p>
+          <div className="w-24 h-1 bg-accent mx-auto mb-6"></div>
+
+          <div className="max-w-2xl mx-auto border border-gray-700/50  p-6 rounded-lg">
+            <p className="text-gray-400 text-lg max-w-3xl mx-auto">
+              From learning the basics of programming to developing full-stack applications
+              and exploring emerging technologies in AI and IoT.
+            </p>
+          </div>
         </motion.div>
 
         <VerticalTimeline>

@@ -5,19 +5,20 @@ import ParticlesBackground from "../ParticlesBackground/ParticlesBackground.jsx"
 const Hero = () => {
   return (
     <section
-      className="relative z-20 min-h-screen mx-auto flex items-center overflow-hidden py-16 md:py-0"
+      className="relative z-20 min-h-screen mx-auto flex items-center overflow-hidden py-16 lg:py-0"
       id="home"
     >
       <ParticlesBackground />
 
-      <div className="max-w-7xl mx-auto px-6 w-full flex justify-center items-center">
+      {/* Changed to grid layout for clean side-by-side placement on desktop */}
+      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
 
-        {/* TEXT SECTION: Ab yeh center mein dikhega kyunki image hata di gayi hai */}
+        {/* TEXT SECTION: Left aligned on desktop, centered on mobile */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col gap-6 text-center items-center"
+          className="flex flex-col gap-6 text-center lg:text-left items-center lg:items-start order-2 lg:order-1"
         >
           <div className="flex flex-col gap-2">
             <h1 className="text-4xl sm:text-6xl font-bold text-white leading-tight">
@@ -38,14 +39,15 @@ const Hero = () => {
                 />
               </span>
             </h1>
-            <p className="text-lg sm:text-xl text-gray-400 max-w-2xl leading-relaxed">
-              Java & SpringBoot, React Developer, passionate about building innovative
-              solutions in Data Structures & Algorithms, and Web Development.
+            <p className="text-lg sm:text-xl text-gray-400 max-w-2xl leading-relaxed text-left">
+              Full Stack Java Developer specializing in Java, Spring Boot, React.js, and MySQL,
+              passionate about building scalable web applications and solving real-world problems
+              through efficient software solutions.
             </p>
           </div>
 
-          {/* Buttons: Capsule Style (Rounded-Full) */}
-          <div className="flex flex-wrap justify-center gap-4">
+          {/* Buttons */}
+          <div className="flex flex-wrap justify-center lg:justify-start gap-4">
             <a
               href="#projects"
               className="border-2 border-white text-white font-medium hover:bg-white hover:text-black px-8 py-3 rounded-full transition-all transform hover:scale-105"
@@ -59,6 +61,23 @@ const Hero = () => {
             >
               Download Resume
             </a>
+          </div>
+        </motion.div>
+
+        {/* IMAGE SECTION: Stays on the right side on desktop */}
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="w-full max-w-sm sm:max-w-md mx-auto order-1 lg:order-2"
+        >
+          <div
+            className="flex-1 w-full  flex justify-center">
+            <img
+              src="/assets/tulsi.jpeg"
+              alt="Tulsi Choudhary Portfolio"
+            className="w-full max-w-[200px] sm:max-w-[200px] lg:max-w-[250px] mx-auto object-cover"   
+            />
           </div>
         </motion.div>
 

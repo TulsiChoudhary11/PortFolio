@@ -7,19 +7,19 @@ function AboutSection() {
     {
       icon: FaCode,
       title: "Web Development",
-      description: "Building responsive and dynamic web applications using modern technologies like HTML5, CSS3, JavaScript, React.js, Tailwind"
+      description: "Frontend Developer with experience in designing and developing responsive, interactive, and high-performance web applications using HTML5, CSS3, JavaScript, React.js, and Tailwind CSS,"
     },
     {
       icon: FaServer,
       title: "Backend Development",
-      description: "Developing robust and scalable server-side applications using Java, SpringBoot, JPA, Hibernate, microservices and dataBases like MySQL, MongoDB"
+      description: "Developing robust and scalable server-side applications using Java, SpringBoot, JPA, Hibernate, microservices and dataBases like MySQL, MongoDB,"
     }
   ];
 
   return (
     <section id="about" className="py-16 md:py-20 bg-dark-100 overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
-        
+
         {/* Heading and Description */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -30,11 +30,13 @@ function AboutSection() {
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">About Me</h2>
           <div className="w-16 md:w-20 h-1 bg-primary mx-auto mb-6 md:mb-8"></div>
-          <p className="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            I'm a passionate software developer with expertise in Java, SpringBoot & React. 
-            I love building projects in automation, aiming to create 
-            user-friendly and innovative solutions.
-          </p>
+          <div className="max-w-2xl mx-auto border border-gray-700/50  p-6 rounded-lg">
+            <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+              I am a passionate Full Stack Java Developer with expertise in Java, Spring Boot, React.js, and MySQL.
+              I enjoy building scalable, user-friendly web applications and solving real-world problems through clean and efficient code.
+              With a strong foundation in Data Structures and Algorithms, I continuously learn new technologies to enhance my development skills and deliver high-quality software solutions.
+            </p>
+          </div>
         </motion.div>
 
         {/* Mobile: 1 column, Tablet: 2 columns, Desktop: 3 columns */}
@@ -54,12 +56,12 @@ function AboutSection() {
               <div className="bg-dark-200 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                 <service.icon className="text-primary text-3xl md:text-4xl" />
               </div>
-              
+
               <h3 className="text-lg md:text-xl font-semibold text-white mb-3">
                 {service.title}
               </h3>
-              
-              <p className="text-gray-400 text-sm md:text-base leading-relaxed">
+
+              <p className="text-gray-400 text-sm md:text-base leading-8 max-w-lg line-clamp-3">
                 {service.description}
               </p>
             </motion.div>

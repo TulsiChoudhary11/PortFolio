@@ -27,7 +27,7 @@ const projects = [
   {
     title: "Snake Game",
     description: "Classic snake game with modern features including leaderboard, different difficulty levels, and responsive controls.",
-    tags: ["JavaScript", "HTML5", "CSS3","Tailwind CSS"],
+    tags: ["JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
     github: "https://github.com/Tulsi77choudhary/SNACK-GAME",
     demo: "https://snake-game-heng.onrender.com/",
     videoEmbed: "https://www.youtube.com/embed/tEFQ_vYp73s"
@@ -47,10 +47,14 @@ const Projects = () => {
           <h2 className="text-4xl font-bold text-white mb-4">
             My Projects
           </h2>
-          <p className="text-gray-400 text-lg max-w-3xl mx-auto">
-            A showcase of my technical projects, demonstrating my expertise in various technologies
-            and problem-solving abilities.
-          </p>
+          <div className="w-24 h-1 bg-accent mx-auto mb-6"></div>
+          <div className="max-w-2xl mx-auto border border-gray-700/50  p-6 rounded-lg">
+            <p className="text-gray-400 text-lg max-w-3xl mx-auto">
+              A collection of projects showcasing my expertise in Java, Spring Boot, React.js,
+              MySQL, and modern web development, highlighting my problem-solving skills and
+              ability to build scalable, real-world applications.
+            </p>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

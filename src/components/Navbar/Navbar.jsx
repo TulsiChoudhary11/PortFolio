@@ -52,7 +52,7 @@ function Navbar() {
               whileHover={{ scale: 1.05 }} 
               className="text-2xl font-extrabold tracking-tighter text-white"
             >
-              Port<span className="text-white"> Folio</span>
+              T<span className="text-white">C</span>
             </motion.div>
           </Link>
 
