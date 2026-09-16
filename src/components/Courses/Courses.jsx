@@ -10,22 +10,22 @@ const courses = [
     completed: true,
     skills: ["Java", "Core Java", "Advance Java", "Multithreading", "API Development", "Java 8", "Networking", "JDBC"]
   },
-  {
-    title: "Spring Boot Bootcamp",
-    platform: "Youtube",
-    instructor: "Vipul",
-    description: "Comprehensive Spring Boot course covering fundamentals to advanced topics, including building REST APIs, web applications, and integration with databases.",
-    completed: true,
-    skills: ["Java", "Spring Boot", "REST API", "JPA/Hibernate", "MySQL", "Junit"]
-  },
-  {
-    title: "Frontend Development with React.js",
-    platform: "Chai our Code",
-    instructor: "Hitesh Choudhary",
-    description: "Intensive coding challenge covering various programming concepts and project development across different technologies.",
-    completed: true,
-    skills: ["JavaScript", "React.js", "Web Development", "Problem Solving"]
-  }
+  // {
+  //   title: "Spring Boot Bootcamp",
+  //   platform: "Youtube",
+  //   instructor: "Vipul",
+  //   description: "Comprehensive Spring Boot course covering fundamentals to advanced topics, including building REST APIs, web applications, and integration with databases.",
+  //   completed: true,
+  //   skills: ["Java", "Spring Boot", "REST API", "JPA/Hibernate", "MySQL", "Junit"]
+  // },
+  // {
+  //   title: "Frontend Development with React.js",
+  //   platform: "Chai our Code",
+  //   instructor: "Hitesh Choudhary",
+  //   description: "Intensive coding challenge covering various programming concepts and project development across different technologies.",
+  //   completed: true,
+  //   skills: ["JavaScript", "React.js", "Web Development", "Problem Solving"]
+  // }
 ];
 
 const Courses = () => {
@@ -36,8 +36,6 @@ const Courses = () => {
       className="bg-[#050505] py-20 md:py-24"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-8">
-
-        {/* ================= HEADER ================= */}
 
         <div className="text-center mb-14">
 
@@ -64,10 +62,7 @@ const Courses = () => {
           </p>
 
         </div>
-
-        {/* ================= COURSES ================= */}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
 
           {courses.map((course, index) => (
             <div

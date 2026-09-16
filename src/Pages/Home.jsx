@@ -21,7 +21,7 @@ export default function Home() {
                 <Hero />
                 <AboutSection />
                 <Timeline />
-                <Courses />
+                {/* <Courses /> */}
                 <Skills />
                 <Projects />
                 <Contact />

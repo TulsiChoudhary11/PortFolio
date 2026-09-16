@@ -1,146 +1,191 @@
-import { motion } from "framer-motion";
+import React from "react";
 import { TypeAnimation } from "react-type-animation";
+import { ArrowUpRight, Download, Mail, Code2, Database, Server, Globe, } from "lucide-react";
 
 const Hero = () => {
+
+  const techs = [
+    {
+      name: "Java",
+      sub: "Primary Language",
+      icon: <Code2 size={15} />,
+      iconClass: "bg-orange-500/10 text-orange-500",
+    },
+    {
+      name: "Spring Boot",
+      sub: "Backend",
+      icon: <Server size={15} />,
+      iconClass: "bg-green-500/10 text-green-400",
+    },
+    {
+      name: "MySQL",
+      sub: "Database",
+      icon: <Database size={15} />,
+      iconClass: "bg-blue-500/10 text-blue-400",
+    },
+    {
+      name: "React.Js",
+      sub: "Frontend",
+      icon: <Globe size={15} />,
+      iconClass: "bg-cyan-500/10 text-cyan-400",
+    },
+  ];
+
   return (
+
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden bg-[#050505] text-white"
+      className="relative min-h-screen overflow-hidden bg-[#080d14] text-white"
     >
-      {/* Background Glow */}
-      <div className="absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-orange-600/10 blur-[140px]" />
-      <div className="absolute bottom-0 left-0 h-[350px] w-[350px] rounded-full bg-red-600/10 blur-[120px]" />
+      <div className="absolute left-5 top-0 h-[2px] w-8 bg-orange-500 sm:left-10" />
 
-      {/* Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
+      <div className="mx-auto flex min-h-screen w-full max-w-7xl items-center px-5 py-20 sm:px-8 lg:px-10 lg:py-0">
+        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 py-20 lg:px-10">
+          <div className="text-center lg:text-left">
 
-        {/* LEFT CONTENT */}
-        <div className="w-full lg:w-[70%]">
-
-          {/* Heading */}
-          <h1 className="text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-6xl">
-            Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-orange-400 via-red-500 to-orange-500 bg-clip-text text-transparent">
-              Tulsi
-            </span>
-            <br />
-
-            <TypeAnimation
-              sequence={[
-                "Java Developer",
-                2000,
-                "Spring Boot Developer",
-                2000,
-                "Full Stack Developer",
-                2000,
-                "Software Developer",
-                2000,
-              ]}
-              wrapper="span"
-              speed={50}
-              deletionSpeed={40}
-              repeat={Infinity}
-              className="bg-gradient-to-r from-orange-400 via-red-500 to-orange-500 bg-clip-text text-transparent"
-            />
-          </h1>
-
-          {/* Description */}
-          <p className="mt-6 max-w-xl text-gray-50 leading-7 text-zinc-200 sm:text-lg">
-            I build scalable backend systems and modern web applications
-            using{" "}
-            <span className="font-semibold text-orange-500">
-              Java, Spring Boot
-            </span>
-            , React, REST APIs and MySQL.
-          </p>
-
-          {/* Buttons */}
-          <div className="mt-8 flex flex-wrap gap-4">
-
-            <a
-              href="#projects"
-              className="group rounded-xl bg-gradient-to-r from-orange-500 to-red-600 px-6 py-3.5 font-semibold shadow-lg shadow-orange-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-orange-500/40"
-            >
-              View Projects
-              <span className="ml-2 transition-transform group-hover:translate-x-1">
-                →
+            <div className="mb-5 flex items-center justify-center gap-2 lg:justify-start hidden sm:flex">
+              <span className="text-[11px] font-bold tracking-tight text-orange-500">
+                &lt;/&gt;
               </span>
-            </a>
 
-            <a
-              href="/resume.pdf"
-              download
-              className="rounded-xl border border-zinc-700 bg-white/5 px-6 py-3.5 font-semibold text-zinc-200 backdrop-blur-md transition-all duration-300 hover:border-orange-500/50 hover:bg-orange-500/10"
-            >
-              Download Resume
-            </a>
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-500">
+                Java Developer
+              </span>
+            </div>
+
+            <h1 className="text-[40px] font-bold leading-tight tracking-[-1.5px] sm:text-[50px] lg:text-[60px]">
+              <span className="text-white">Hi, I'm </span>
+
+              <br />
+
+              <span className="text-orange-500">
+                <TypeAnimation
+                  sequence={[
+                    "Tulsi Choudhary",
+                    2000,
+                    "",
+                    500,
+                    "Java Developer",
+                    2000,
+                    "",
+                    500,
+                    "Software Developer",
+                    2000,
+                    "",
+                    500,
+                  ]}
+                  wrapper="span"
+                  speed={70}
+                  deletionSpeed={50}
+                  repeat={Infinity}
+                  cursor={true}
+                />
+              </span>
+            </h1>
+
+            <h2 className="mt-5 text-lg font-semibold text-zinc-200 sm:text-xl lg:text-[22px]">
+              Java Full Stack Developer
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-[500px] text-[12px] leading-[1.8] text-zinc-400 sm:text-[13px] lg:mx-0">
+              I build modern and efficient web applications using Java, Spring Boot,
+              React and MySQL. Passionate about clean code, scalable backend
+              systems and real-world software development.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+
+              <a
+                href="#projects"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-orange-500 px-5 text-[11px] font-semibold text-white transition-all duration-300 hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/20"
+              >
+                View Projects
+                <ArrowUpRight size={14} />
+              </a>
+
+              <a
+                href="/resume.pdf"
+                download
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-700 bg-[#0d131b] px-5 text-[11px] font-semibold text-zinc-300 transition-all duration-300 hover:border-orange-500 hover:text-orange-500"
+              >
+                <Download size={14} />
+                Download Resume
+              </a>
+
+            </div>
+
+            <div className="mt-7 flex items-center justify-center gap-5 lg:justify-start">
+
+              <a
+                href="https://github.com/Tulsi77choudhary"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[12px] text-zinc-500 transition-colors duration-300 hover:text-orange-500"
+              >
+                GitHub
+              </a>
+
+              <span className="h-3 w-px bg-zinc-700" />
+
+              <a
+                href="https://www.linkedin.com/in/tulsi77choudhary/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[12px] text-zinc-500 transition-colors duration-300 hover:text-orange-500"
+              >
+                LinkedIn
+              </a>
+
+              <span className="h-3 w-px bg-zinc-700" />
+
+              <a href="mailto:choudharytulsi421@gmail.com" className="flex items-center justify-center gap-2 text-zinc-500 transition-colors duration-300 hover:text-orange-500">
+                <Mail size={16} />
+                <span>Email</span>
+              </a>
+
+            </div>
+          </div>
+
+          <div className="relative grid h-[700px] grid-cols-1 items-center justify-items-center sm:h-[880px] lg:h-[650px] lg:grid-cols-[60%_40%]">
+
+            <div className="absolute h-[220px] w-[220px] rounded-full bg-orange-500/10 blur-[70px] sm:h-[340px] sm:w-[340px]" />
+
+            <div className="relative z-10 mt-[-10px] h-[260px] w-[215px] overflow-hidden sm:mr-[115px] sm:mb-[65px] sm:mt-[45px] sm:h-[380px] sm:w-[335px]">
+              <img src="/assets/tulsi.png" alt="Tulsi Choudhary" className="h-full w-full rotate-[4deg] object-cover object-top" />
+            </div>
+
+            <div className="mt-[-20px] grid w-full grid-cols-2 gap-3 px-5 sm:mt-0 sm:grid-cols-2 sm:gap-4 lg:mt-0 lg:grid-cols-1 lg:gap-8 lg:pl-10 lg:pr-5">
+
+              {techs.map((tech) => (
+                <div key={tech.name} className="flex h-[62px] w-full items-center gap-3 rounded-xl border border-zinc-800 bg-[#10161f] px-3 sm:px-4">
+
+                  <div className={`flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg ${tech.iconClass}`}>
+                    {tech.icon}
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-semibold leading-none text-white">
+                      {tech.name}
+                    </p>
+
+                    <p className="mt-1 text-[8px] text-zinc-500">
+                      {tech.sub}
+                    </p>
+                  </div>
+
+                </div>
+              ))}
+
+            </div>
 
           </div>
 
-          {/* Stats */}
-          {/* <div className="mt-10 flex flex-wrap gap-8 border-t border-zinc-800 pt-7">
-
-            <div>
-              <h3 className="text-2xl font-bold text-white">300+</h3>
-              <p className="text-sm text-zinc-500">DSA Problems</p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold text-white">Java</h3>
-              <p className="text-sm text-zinc-500">Backend Development</p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold text-white">Full Stack</h3>
-              <p className="text-sm text-zinc-500">SpringBoot + React.js</p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-bold text-white">
-                React.js
-              </h3>
-              <p className="text-sm text-zinc-500">
-                Frontend Development
-              </p>
-            </div>
-
-          </div> */}
         </div>
+      </div>
 
-
-        {/* RIGHT / MIDDLE IMAGE */}
-        <div className="relative hidden w-[55%] items-center justify-center lg:flex">
-
-
-          {/* Rotating Ring */}
-          <div className="absolute h-[500px] w-[500px] animate-[spin_25s_linear_infinite] rounded-full border border-orange-500/20 border-dashed" />
-
-          <div className="absolute h-[400px] w-[400px] rounded-full border border-red-500/10" />
-
-          {/* Image */}
-          <div className="relative z-10 flex h-[360px] w-[360px] items-center justify-center">
-
-            {/* Image Glow */}
-            <div className="absolute inset-0 rounded-full bg-orange-500/20 blur-3xl" />
-
-            <img
-              src="/assets/T.jpg"
-              alt="Tulsi"
-              className="relative h-[330px] w-[330px] rounded-full object-cover border-4 border-orange-500/40 shadow-[0_0_50px_rgba(249,115,22,0.35)]"
-            />
-
-          </div>
-
-        </div>
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[8px] uppercase tracking-[0.35em] text-zinc-600 sm:text-[9px]">
+        Scroll to explore
       </div>
     </section>
   );
