@@ -1,7 +1,7 @@
 
 import React from "react";
 import { TypeAnimation } from "react-type-animation";
-import {ArrowUpRight,Download, Mail,Code2, ChevronDown,} from "lucide-react";
+import { ArrowUpRight, Download, Mail, Code2, ChevronDown, } from "lucide-react";
 
 const Hero = () => {
   return (
@@ -81,7 +81,7 @@ const Hero = () => {
                 aria-label="GitHub"
                 className="text-slate-400 transition duration-300 hover:-translate-y-1 hover:text-white"
               >
-                
+
               </a>
 
               <a
@@ -91,7 +91,7 @@ const Hero = () => {
                 aria-label="LinkedIn"
                 className="text-slate-400 transition duration-300 hover:-translate-y-1 hover:text-blue-400"
               >
-                
+
               </a>
 
               <a
@@ -104,33 +104,19 @@ const Hero = () => {
             </div>
           </div>
 
+
           <div className="order-1 flex items-center justify-center lg:order-2">
             <div className="relative flex h-[340px] w-[280px] items-center justify-center sm:h-[470px] sm:w-[400px] lg:h-[540px] lg:w-full">
 
               <div className="absolute h-[250px] w-[250px] rounded-full border border-blue-500/20 sm:h-[340px] sm:w-[340px]" />
               <div className="absolute h-[210px] w-[210px] rounded-full bg-blue-600/10 blur-3xl sm:h-[300px] sm:w-[300px]" />
 
-              <div className="relative z-10 h-[280px] w-[230px] overflow-hidden rounded-[120px] border border-blue-400/30 bg-slate-900 shadow-2xl shadow-blue-950/50 sm:h-[390px] sm:w-[310px] lg:h-[440px] lg:w-[350px]">
+              <div className="profile-glow relative z-10 h-[280px] w-[230px] sm:h-[390px] sm:w-[310px] lg:h-[440px] lg:w-[350px]">
                 <img
-                  src="/assets/image.png"
+                  src="/assets/Image2.png"
                   alt="Tulsi Choudhary"
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full rounded-[120px] object-cover object-top"
                 />
-              </div>
-
-              <div className="absolute -left-2 top-16 z-20 flex items-center gap-3 rounded-xl border border-slate-700 bg-[#111B2B] p-3 shadow-xl sm:left-0 sm:p-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-                  <Code2 size={22} />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-white">Development</p>
-                  <p className="mt-1 text-[10px] text-slate-400">Clean & Scalable Code</p>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-1 -right-2 z-20 rounded-xl border border-slate-700 bg-[#111B2B] px-4 py-3 shadow-xl sm:bottom-8 sm:right-0">
-                <p className="text-xs font-semibold text-white">Full Stack</p>
-                <p className="mt-1 text-[10px] text-blue-400">Java + React.js</p>
               </div>
 
             </div>
