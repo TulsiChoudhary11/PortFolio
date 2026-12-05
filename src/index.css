@@ -1,2 +1,67 @@
 @import "tailwindcss";
 
+
+.vertical-timeline::before {
+    background: rgba(59, 130, 246, 0.20) !important;
+    width: 2px !important;
+}
+
+.vertical-timeline-element-date {
+    color: #94A3B8 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.vertical-timeline-element-content {
+    transition: border-color 0.3s ease, transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.vertical-timeline-element-content:hover {
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.10) !important;
+}
+
+.vertical-timeline-element-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+@media only screen and (max-width: 1169px) {
+    .vertical-timeline-element-date {
+        color: #94A3B8 !important;
+        margin-top: 10px !important;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .vertical-timeline {
+        padding: 0 !important;
+    }
+
+    .vertical-timeline::before {
+        left: 18px !important;
+    }
+
+    .vertical-timeline-element-icon {
+        width: 36px !important;
+        height: 36px !important;
+        margin-left: 0 !important;
+    }
+
+    .vertical-timeline-element-content {
+        margin-left: 55px !important;
+        padding: 1.25rem !important;
+    }
+
+    .vertical-timeline-element-content-arrow {
+        border-right: 7px solid #1E293B !important;
+    }
+
+    .vertical-timeline-element-date {
+        margin-left: 55px !important;
+        padding-top: 8px !important;
+    }
+}

@@ -16,17 +16,13 @@ export default function Home() {
     return (
         <>
             <Navbar />
-            
-            
                 <Hero />
                 <AboutSection />
                 <Timeline />
-                {/* <Courses /> */}
+                <Courses />
                 <Skills />
                 <Projects />
                 <Contact />
-           
-
             <Footer />
         </>
     );

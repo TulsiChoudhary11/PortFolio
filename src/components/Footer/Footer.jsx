@@ -1,9 +1,6 @@
+
 import React from "react";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaArrowUp,
-} from "react-icons/fa";
+import {FaGithub, FaLinkedin, FaArrowUp} from "react-icons/fa";
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -14,146 +11,55 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#050505] border-t border-white/10">
-
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
-
-        {/* ================= MAIN FOOTER ================= */}
-
-        <div className="py-12 md:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
-
-          {/* ================= BRAND ================= */}
+    <footer className="bg-[#080D18] border-t border-slate-800">
+      <div className="max-w-6xl mx-auto px-6 md:px-8 py-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5">
 
           <div className="text-center md:text-left">
-
-            <h3 className="text-2xl md:text-3xl font-bold text-white tracking-wide">
-              TULSI{" "}
-              <span className="text-orange-500">
-                CHOUDHARY
-              </span>
+            <h3 className="text-xl font-bold text-white">
+              TULSI <span className="text-blue-500">CHOUDHARY</span>
             </h3>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Java Full Stack Developer
-            </p>
-
-            <p className="mt-1 text-xs text-gray-600">
-              Building clean, scalable & user-focused applications.
-            </p>
-
+            <p className="text-sm text-slate-400 mt-1">Java Full Stack Developer</p>
           </div>
 
-          {/* ================= SOCIAL LINKS ================= */}
-
-          <div className="flex items-center gap-3">
-
-            {/* GitHub */}
-
+          <div className="flex gap-4">
             <a
               href="https://github.com/Tulsi77choudhary"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="
-                w-10
-                h-10
-                rounded-lg
-                border border-white/10
-                bg-white/[0.02]
-                flex
-                items-center
-                justify-center
-                text-gray-500
-                hover:text-orange-500
-                hover:border-orange-500/30
-                transition-colors duration-300
-              "
+              className="text-slate-400 hover:text-blue-500 transition-colors"
             >
-              <FaGithub size={18} />
+              <FaGithub size={20} />
             </a>
 
-            {/* LinkedIn */}
-
             <a
-              href="https://linkedin.com/in/tulsi-choudhary-994058263/"
+              href="https://www.linkedin.com/in/tulsi77choudhary/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="
-                w-10
-                h-10
-                rounded-lg
-                border border-white/10
-                bg-white/[0.02]
-                flex
-                items-center
-                justify-center
-                text-gray-500
-                hover:text-orange-500
-                hover:border-orange-500/30
-                transition-colors duration-300
-              "
+              className="text-slate-400 hover:text-blue-500 transition-colors"
             >
-              <FaLinkedin size={18} />
+              <FaLinkedin size={20} />
             </a>
-
           </div>
 
         </div>
 
-        {/* ================= DIVIDER ================= */}
-
-        <div className="h-px bg-white/10" />
-
-        {/* ================= BOTTOM ================= */}
-
-        <div className="py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-
-          <p className="text-xs text-gray-600 text-center md:text-left">
-            © {new Date().getFullYear()}{" "}
-            <span className="text-gray-400">
-              Tulsi Choudhary
-            </span>
-            . All rights reserved.
-          </p>
-
-          {/* Back To Top */}
+        <div className="border-t border-slate-800 mt-6 pt-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-slate-500 text-center">© {new Date().getFullYear()} Tulsi Choudhary. All rights reserved.</p>
 
           <button
             onClick={scrollToTop}
-            className="
-              flex
-              items-center
-              gap-2
-              text-xs
-              text-gray-500
-              hover:text-orange-500
-              transition-colors duration-300
-            "
+            className="flex items-center gap-2 text-sm text-slate-400 hover:text-blue-500 transition-colors"
           >
-            <span>Back to top</span>
-
-            <span
-              className="
-                w-7
-                h-7
-                rounded-md
-                border border-white/10
-                flex
-                items-center
-                justify-center
-                hover:border-orange-500/30
-              "
-            >
-              <FaArrowUp size={11} />
-            </span>
-
+            Back to top
+            <FaArrowUp size={12} />
           </button>
 
         </div>
 
       </div>
-
     </footer>
   );
 };

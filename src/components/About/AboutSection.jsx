@@ -1,26 +1,31 @@
+
 import React from "react";
 import { motion } from "framer-motion";
-import { FaCode, FaServer, FaDatabase } from "react-icons/fa";
+import { FaCode, FaServer, FaDatabase, } from "react-icons/fa";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 function AboutSection() {
   const services = [
     {
       icon: FaCode,
-      title: "Web Development",
-      description:
-        "Creating responsive and modern web interfaces with React.js, JavaScript and Tailwind CSS.",
+      number: "01",
+      title: "Frontend Development",
+      description: "Building responsive and modern user interfaces using React.js, JavaScript, Tailwind CSS and modern frontend tools.",
+      technologies: ["HTML5","CSS3","JavaScript","React.js","Tailwind CSS","Git","GitHub","Versal"],
     },
     {
       icon: FaServer,
+      number: "02",
       title: "Backend Development",
-      description:
-        "Building scalable backend applications and REST APIs using Java, Spring Boot, JPA and Hibernate.",
+      description: "Developing reliable backend applications, REST APIs and business logic using Java, Spring Boot, JPA and Hibernate.",
+      technologies: ["Java / 8", "Spring Boot", "JPA", "Hibernate","REST APIs", "Postman", "Maven","Microservices","JWT","Spring Security","Kafka","RabbitMQ"],
     },
     {
       icon: FaDatabase,
-      title: "Database Solutions",
-      description:
-        "Designing efficient data solutions and working with MySQL and PostgreSQL databases.",
+      number: "03",
+      title: "Tools & Database",
+      description: "Designing structured database solutions, writing efficient queries and managing application data.",
+      technologies: ["MySQL", "PostgreSQL", "SQL", "MongoDB", "Database Design", "SQL Queries","Docker","AWS","CI/CD"],
     },
   ];
 
@@ -35,129 +40,92 @@ function AboutSection() {
     },
     {
       number: "3+",
-      label: "Projects",
+      label: "Projects Built",
     },
   ];
 
+  const highlights = [
+    "Java and Spring Boot development",
+    "Frontend and backend integration",
+    "REST API development",
+    "Problem solving and DSA",
+  ];
+
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden bg-[#050505] py-20 md:py-24"
-    >
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
-
-        {/*TOP LABEL*/}
-
+    <section id="about" className="relative overflow-hidden bg-[#080D18] py-24 md:py-28">
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-blue-600/5 blur-[120px]" />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12"
+          className="mb-16"
         >
-          <span className="text-orange-500 text-xs font-medium tracking-[0.3em] uppercase">
-            About Me
-          </span>
-
-          <div className="w-full h-px bg-white/10 mt-5" />
-        </motion.div>
-
-        {/*MAIN CONTENT*/}
-
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-20">
-
-          {/*LEFT SERVICES*/}
-          <div className="relative">
-
-            {/* Vertical Line */}
-            <div
-              className="
-                absolute
-                left-[22px]
-                top-5
-                bottom-5
-                w-px
-                bg-white/10
-              "
-            />
-
-            <div className="space-y-9">
-
-              {services.map((service, index) => {
-                const Icon = service.icon;
-
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.12,
-                    }}
-                    className="relative flex gap-6 group"
-                  >
-                    {/* Icon */}
-
-                    <div
-                      className="
-                        relative z-10
-                        flex-shrink-0
-                        w-11 h-11
-                        rounded-full
-                        bg-[#050505]
-                        border border-white/15
-                        flex items-center justify-center
-                        group-hover:border-orange-500/70
-                        transition-all duration-300
-                      "
-                    >
-                      <Icon
-                        className="
-                          text-gray-500
-                          text-sm
-                          group-hover:text-orange-500
-                          transition-colors duration-300
-                        "
-                      />
-                    </div>
-
-                    {/* Text */}
-
-                    <div className="pt-1">
-
-                      <h3
-                        className="
-                          text-white
-                          text-base md:text-lg
-                          font-semibold
-                          mb-2
-                        "
-                      >
-                        {service.title}
-                      </h3>
-
-                      <p
-                        className="
-                          text-gray-500
-                          text-sm
-                          leading-6
-                          max-w-sm
-                        "
-                      >
-                        {service.description}
-                      </p>
-
-                    </div>
-                  </motion.div>
-                );
-              })}
-
-            </div>
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-[2px] w-10 bg-blue-500" />
+            <span className="text-xs font-semibold uppercase tracking-[3px] text-blue-400">About Me</span>
           </div>
 
-          {/*RIGHT ABOUT*/}
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+                Get to know
+                <span className="text-blue-500"> me better.</span>
+              </h2>
+
+              <p className="mt-4 max-w-xl text-sm leading-7 text-slate-400 md:text-base">
+                A little introduction about my background, technical
+                expertise and passion for software development.
+              </p>
+            </div>
+            <span className="text-sm font-medium text-slate-600">01 / ABOUT</span>
+          </div>
+        </motion.div>
+
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+
+          <div className="space-y-5">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <motion.div
+                  key={service.number}
+                  initial={{ opacity: 0, x: -25 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.12,
+                  }}
+                  className="group rounded-2xl border border-slate-800 bg-[#0D1626] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-[#101D32] sm:p-6"
+                >
+                  <div className="flex gap-5">
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-400 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                      <Icon size={21} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-2 flex items-center justify-between">
+                        <h3 className="text-base font-bold text-white sm:text-lg">{service.title}</h3>
+                        <span className="text-xs font-semibold text-slate-600">{service.number}</span>
+                      </div>
+                      <p className="text-sm leading-6 text-slate-400">{service.description}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {service.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-slate-700 bg-slate-900/70 px-2.5 py-1 text-[10px] font-medium text-slate-400"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
 
           <motion.div
             initial={{ opacity: 0, x: 25 }}
@@ -165,171 +133,77 @@ function AboutSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
+            <span className="text-xs font-semibold uppercase tracking-[2px] text-blue-400">Java Full Stack Developer</span>
 
-            {/* Heading */}
+            <h3 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
+              Turning ideas into
+              <span className="block text-blue-500">meaningful solutions.</span>
+            </h3>
 
-            <p className="text-orange-500 text-xs uppercase tracking-[0.25em] mb-3">
-              Java Full Stack Developer
-            </p>
-
-            <h2
-              className="
-                text-3xl
-                md:text-5xl
-                font-bold
-                text-white
-                leading-tight
-              "
-            >
-              Building ideas into
-              <span className="block text-gray-400">
-                reliable software.
-              </span>
-            </h2>
-
-            {/* Description */}
-
-            <div className="mt-6 space-y-4">
-
-              <p className="text-gray-400 text-sm md:text-base leading-7">
-                I’m Tulsi Choudhary, a Java Full Stack Developer passionate
-                about building scalable and user-friendly web applications.
+            <div className="mt-7 space-y-4">
+              <p className="text-sm leading-7 text-slate-400 md:text-base">
+                I'm Tulsi Choudhary, a Java Full Stack Developer
+                passionate about creating scalable, efficient and
+                user-friendly web applications.
               </p>
 
-              <p className="text-gray-500 text-sm md:text-base leading-7">
-                I work across both frontend and backend development, combining
-                Java and Spring Boot with React.js to create complete
-                end-to-end applications.
+              <p className="text-sm leading-7 text-slate-400 md:text-base">
+                My development experience includes working with Java,
+                Spring Boot, React.js and MySQL to build complete
+                web applications with practical business functionality.
               </p>
 
-              <p className="text-gray-500 text-sm md:text-base leading-7">
-                I enjoy solving real-world problems, writing clean code,
-                designing REST APIs and continuously improving my skills in
-                Data Structures and Algorithms.
+              <p className="text-sm leading-7 text-slate-400 md:text-base">
+                I enjoy solving challenging problems, developing REST APIs,
+                writing maintainable code and continuously improving
+                my technical skills.
               </p>
-
             </div>
 
-            {/*STATS*/}
-
-            <div
-              className="
-                grid
-                grid-cols-3
-                mt-10
-                pt-7
-                border-t border-white/10
-              "
-            >
-              {stats.map((stat, index) => (
-                <div
-                  key={index}
-                  className={`
-                    ${index !== 0
-                      ? "border-l border-white/10 pl-5 md:pl-7"
-                      : ""
-                    }
-                  `}
-                >
-                  <h3
-                    className="
-                      text-2xl
-                      md:text-3xl
-                      font-bold
-                      text-white
-                    "
-                  >
-                    {stat.number}
-                  </h3>
-
-                  <p
-                    className="
-                      text-gray-500
-                      text-[11px]
-                      md:text-xs
-                      mt-1
-                      uppercase
-                      tracking-wider
-                    "
-                  >
-                    {stat.label}
-                  </p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              {highlights.map((item) => (
+                <div key={item} className="flex items-center gap-2 text-sm text-slate-300">
+                  <CheckCircle2
+                    size={17}
+                    className="flex-shrink-0 text-blue-400"
+                  />
+                  {item}
                 </div>
               ))}
             </div>
 
-            {/*BOTTOM TECH*/}
-
-            {/* <div className="mt-8">
-
-              <p className="text-xs text-gray-600 uppercase tracking-[0.2em] mb-4">
-                Core Stack
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-
-                {[
-                  "Java",
-                  "Spring Boot",
-                  "React.js",
-                  "JavaScript",
-                  "Hibernate",
-                  "MySQL",
-                  "REST API",
-                  "Tailwind CSS",
-                ].map((tech, index) => (
-                  <span
-                    key={index}
-                    className="
-                      px-3 py-1.5
-                      rounded-md
-                      border border-white/10
-                      bg-white/[0.02]
-                      text-gray-500
-                      text-xs
-                      hover:text-orange-500
-                      hover:border-orange-500/30
-                      transition-all duration-300
-                    "
-                  >
-                    {tech}
-                  </span>
-                ))}
-
-              </div>
-
-            </div> */}
-
+            <div className="mt-10 grid grid-cols-3 overflow-hidden rounded-2xl border border-slate-800 bg-[#0D1626]">
+              {stats.map((stat, index) => (
+                <div key={stat.label} className={`px-3 py-6 text-center sm:px-5 ${index !== 0 ? "border-l border-slate-800" : ""}`}>
+                  <h4 className="text-2xl font-bold text-blue-400 sm:text-3xl">{stat.number}</h4>
+                  <p className="mt-2 text-[9px] font-semibold uppercase tracking-wider text-slate-500 sm:text-[11px]">{stat.label} </p>
+                </div>
+              ))}
+            </div>
+            <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 transition hover:gap-3 hover:text-blue-300">
+              Let's work together
+              <ArrowUpRight size={17} />
+            </a>
           </motion.div>
-
         </div>
-
-        {/*BOTTOM LINE*/}
 
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="
-            mt-16
-            pt-6
-            border-t border-white/10
-            flex flex-col sm:flex-row
-            items-start sm:items-center
-            justify-between
-            gap-3
-          "
+          transition={{ duration: 0.7 }}
+          className="mt-20 flex flex-col justify-between gap-4 border-t border-slate-800 pt-7 sm:flex-row sm:items-center"
         >
-          <p className="text-xs text-gray-600">
-            Java • Spring Boot • React.js • MySQL
+          <p className="text-xs text-slate-500">
+            Java <span className="text-blue-500">•</span> Spring Boot
+            <span className="text-blue-500"> • </span>
+            React.js <span className="text-blue-500">•</span> MySQL
           </p>
 
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-slate-600">
             Clean Code · Problem Solving · Continuous Learning
           </p>
         </motion.div>
-
       </div>
     </section>
   );

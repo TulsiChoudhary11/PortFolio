@@ -1,21 +1,8 @@
-import React from "react";
-import {
-  FaReact,
-  FaJava,
-  FaDatabase,
-  FaGitAlt,
-  FaHtml5,
-  FaCss3Alt,
-} from "react-icons/fa";
 
-import {
-  SiSpringboot,
-  SiPostman,
-  SiMongodb,
-  SiTailwindcss,
-  SiJavascript,
-  SiGithub,
-} from "react-icons/si";
+import React from "react";
+import { motion } from "framer-motion";
+import {FaReact, FaJava,FaDatabase,FaGitAlt, FaHtml5, FaCss3Alt,} from "react-icons/fa";
+import {SiSpringboot,SiPostman,SiMongodb,SiTailwindcss,SiJavascript,SiGithub} from "react-icons/si";
 
 const skills = [
   { name: "React", icon: FaReact, color: "#61DAFB" },
@@ -32,130 +19,100 @@ const skills = [
   { name: "GitHub", icon: SiGithub, color: "#FFFFFF" },
 ];
 
-function Skills() {
+const SkillCard = ({ skill }) => {
+  const Icon = skill.icon;
+
   return (
-    <section
-      id="skills"
-      className="bg-[#050505] py-20 md:py-24"
-    >
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
+    <div className="group flex min-w-[145px] h-[125px] flex-col items-center justify-center rounded-xl border border-slate-800 bg-[#0D1626] transition-all duration-300 hover:-translate-y-2 hover:border-blue-500/50 hover:bg-blue-500/[0.05] hover:shadow-[0_10px_30px_rgba(37,99,235,0.12)]">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-slate-800 bg-[#080D18] transition-all duration-300 group-hover:border-blue-500/40">
+        <Icon
+          className="text-2xl transition-transform duration-300 group-hover:scale-110"
+          style={{ color: skill.color }}
+        />
+      </div>
 
-        {/* HEADER */}
+      <span className="text-sm font-medium text-slate-400 transition-colors duration-300 group-hover:text-white">{skill.name}</span>
+    </div>
+  );
+};
 
-        <div className="text-center mb-14">
+const MovingRow = ({ items, direction = "left", duration = 25 }) => {
+  const duplicatedItems = [...items, ...items, ...items];
 
-          <p className="text-orange-500 text-xs md:text-sm font-semibold uppercase tracking-[0.3em] mb-3">
-            Technical Expertise
-          </p>
+  return (
+    <div className="overflow-hidden py-3">
+      <motion.div
+        className="flex w-max gap-4 hover:[animation-play-state:paused]"
+        animate={{
+          x: direction === "left" ? ["0%", "-33.333%"] : ["-33.333%", "0%"],
+        }}
+        transition={{
+          x: {
+            duration,
+            repeat: Infinity,
+            ease: "linear",
+          },
+        }}
+        whileHover={{ animationPlayState: "paused" }}
+      >
+        {duplicatedItems.map((skill, index) => (
+          <SkillCard key={`${skill.name}-${index}`} skill={skill} />
+        ))}
+      </motion.div>
+    </div>
+  );
+};
 
-          <h2 className="text-3xl md:text-5xl font-bold text-white">
+function Skills() {
+  const firstRow = skills.slice(0, 6);
+  const secondRow = skills.slice(6, 12);
+
+  return (
+    <section id="skills" className="relative overflow-hidden bg-[#080D18] py-20 md:py-24">
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-600/[0.07] blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-blue-500/[0.06] blur-[120px]" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mb-14 text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-blue-400 md:text-sm">Technical Expertise</p>
+          <h2 className="text-3xl font-bold text-white md:text-5xl">
             Skills &{" "}
-            <span className="text-orange-500">
-              Technologies
-            </span>
+            <span className="text-blue-500">Technologies</span>
           </h2>
 
-          <div className="flex items-center justify-center gap-2 mt-5">
-            <span className="w-10 h-px bg-orange-500/40" />
-            <span className="w-2 h-2 rounded-full bg-orange-500" />
-            <span className="w-10 h-px bg-orange-500/40" />
+          <div className="mt-5 flex items-center justify-center gap-2">
+            <span className="h-px w-10 bg-blue-500/40" />
+            <span className="h-2 w-2 rounded-full bg-blue-500" />
+            <span className="h-px w-10 bg-blue-500/40" />
           </div>
 
-          <p className="max-w-2xl mx-auto mt-6 text-sm md:text-base text-gray-500 leading-7">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 md:text-base">
             Technologies and tools I use to build modern, scalable and
             reliable full-stack applications.
           </p>
-
         </div>
 
-        {/* SKILLS GRID */}
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-
-          {skills.map((skill, index) => {
-            const Icon = skill.icon;
-
-            return (
-              <div
-                key={index}
-                className="
-                  group
-                  flex
-                  flex-col
-                  items-center
-                  justify-center
-                  min-h-[125px]
-                  rounded-xl
-                  border border-white/10
-                  bg-white/[0.02]
-                  hover:border-orange-500/40
-                  hover:bg-orange-500/[0.02]
-                  transition-all duration-300
-                "
-              >
-
-                {/* Icon */}
-
-                <div
-                  className="
-                    w-12
-                    h-12
-                    rounded-lg
-                    bg-white/[0.03]
-                    border border-white/10
-                    flex
-                    items-center
-                    justify-center
-                    mb-4
-                    group-hover:border-orange-500/30
-                    transition-colors duration-300
-                  "
-                >
-                  <Icon
-                    className="
-                      text-2xl
-                      text-gray-500
-                      group-hover:text-orange-500
-                      transition-colors duration-300
-                    "
-
-
-                    style={{ color: skill.color }}
-                  />
-
-                </div>
-
-                {/* Name */}
-
-                <span
-                  className="
-                    text-sm
-                    text-gray-400
-                    font-medium
-                    group-hover:text-white
-                    transition-colors duration-300
-                  "
-                >
-                  {skill.name}
-                </span>
-
-              </div>
-            );
-          })}
-
+        <div className="relative space-y-4">
+          <MovingRow
+            items={firstRow}
+            direction="right"
+            duration={28}
+          />
+          <MovingRow
+            items={secondRow}
+            direction="left"
+            duration={28}
+          />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#080D18] to-transparent md:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#080D18] to-transparent md:w-24" />
         </div>
-
-        {/*BOTTOM*/}
 
         <div className="mt-10 text-center">
-          <p className="text-xs text-gray-600">
-            Java • Spring Boot • React.js • Database • Tools
-          </p>
+          <p className="text-xs tracking-wide text-slate-500">Java • Spring Boot • React.js • Database • Tools</p>
         </div>
 
       </div>
     </section>
   );
 }
-
 export default Skills;
